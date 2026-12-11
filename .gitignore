@@ -1,0 +1,16 @@
+# cloned source trees (local only)
+zen-kernel-src/
+linux-zen-src/
+
+# makepkg build artifacts
+src/
+pkg/
+*.pkg.tar.*
+*.pkg.tar.zst
+*.pkg.tar.xz
+
+# internal agent memory (never commit)
+llm.md
+.ai/
+handover.md
+handoff.md
