@@ -34,8 +34,10 @@ jobs:
             83BC8889351B5DEBBB68416EB8AC08600F108CDF
 
       - name: Build package
+        env:
+          GITHUB_WORKSPACE: ${{ github.workspace }}
         run: |
-          sudo -u builder bash -lc 'cd "$GITHUB_WORKSPACE" && makepkg -s --noconfirm'
+          sudo -u builder env GITHUB_WORKSPACE="$GITHUB_WORKSPACE" bash -lc 'cd "$GITHUB_WORKSPACE" && export MAKEFLAGS="-j$(nproc)" && makepkg -s --noconfirm'
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
