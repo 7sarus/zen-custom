@@ -107,8 +107,9 @@ build() {
   wait $pid_docs
 
   echo "Building NVIDIA open modules..."
+  # NVIDIA's Makefile feeds $(LDFLAGS) to bare ld, so makepkg's -Wl, flags break it
   make -C "$srcdir/open-gpu-kernel-modules-${_nvidia_ver}" \
-    SYSSRC="$PWD" SYSOUT="$PWD" IGNORE_PREEMPT_RT_PRESENCE=1 modules
+    SYSSRC="$PWD" SYSOUT="$PWD" IGNORE_PREEMPT_RT_PRESENCE=1 LDFLAGS= modules
 
   echo "Building Acer battery WMI module..."
   make -C "$PWD" M="$startdir/acer-wmi-battery" modules
