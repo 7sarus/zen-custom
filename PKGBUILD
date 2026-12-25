@@ -38,6 +38,9 @@ makedepends=(
 options=(
   !debug
   !strip
+  # Keep Arch's userland CFLAGS/LDFLAGS/LTOFLAGS (-flto=auto, -Wl,*, -Werror=format-security) out of NVIDIA and bpftool
+  !buildflags
+  !lto
 )
 _srcname=linux-${pkgver%.*}
 _srctag=v${pkgver%.*}-${pkgver##*.}
@@ -107,9 +110,8 @@ build() {
   wait $pid_docs
 
   echo "Building NVIDIA open modules..."
-  # NVIDIA's Makefile feeds $(LDFLAGS) to bare ld, so makepkg's -Wl, flags break it
   make -C "$srcdir/open-gpu-kernel-modules-${_nvidia_ver}" \
-    SYSSRC="$PWD" SYSOUT="$PWD" IGNORE_PREEMPT_RT_PRESENCE=1 LDFLAGS= modules
+    SYSSRC="$PWD" SYSOUT="$PWD" IGNORE_PREEMPT_RT_PRESENCE=1 modules
 
   echo "Building Acer battery WMI module..."
   make -C "$PWD" M="$startdir/acer-wmi-battery" modules
@@ -153,9 +155,9 @@ _package() {
   rm "$modulesdir"/build
 
   echo "Installing NVIDIA open modules..."
-  install -dm755 "$modulesdir/kernel/drivers/video"
   find "$srcdir/open-gpu-kernel-modules-${_nvidia_ver}/kernel-open" -name '*.ko' \
-    -exec install -Dm644 {} "$modulesdir/kernel/drivers/video/" \;
+    -exec install -Dm644 -t "$modulesdir/kernel/drivers/video" {} +
+  test -f "$modulesdir/kernel/drivers/video/nvidia.ko"
 
   echo "Installing Acer battery WMI module..."
   install -dm755 "$modulesdir/kernel/drivers/platform/x86"
