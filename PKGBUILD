@@ -2,7 +2,7 @@
 # Customized: linux-zen + Acer battery WMI + NVIDIA open modules built in-tree
 
 pkgbase=linux-7sarus
-pkgver=7.3.8.zen1
+pkgver=7.3.11.zen1
 pkgrel=1
 pkgdesc='Linux ZEN (custom: Acer battery WMI + NVIDIA open)'
 url='https://github.com/zen-kernel/zen-kernel'
@@ -56,16 +56,16 @@ validpgpkeys=(
   647F28654894E3BD457199BE38DBBDC86092693E  # Greg Kroah-Hartman
   83BC8889351B5DEBBB68416EB8AC08600F108CDF  # Jan Alexander Steffens (heftig)
 )
-b2sums=('5873e9fbacb6f5e5e8fbea280bd0372bc3b4dfd532716ec64910fda23191e7890e9b63e7da2eb9349211e3bf8f7e33a55f5385c6febd389a78b49498e00971ad'
+b2sums=('6fa6e6d31484c33c51e5c3f3952231c9255efacf1e7bbc13dce380eb58f149b1be93a106b5aef7a98c1e7c9393f0b70631028a0118cf4c57d9636d0f22d26e7a'
         'SKIP'
-        '949c66f779d618f53439325abf8b5321aa5d4f39f11111cd14f5f225afc0e3fb5416664ca94754112f871fff4e8d72122df0cad4f78579e764efcad5bdc070fa'
+        'ea7fe75396334a64bb89978d874b34136eaa2115bfe91827ad6f666a22aec9b591dd126b92595dec128077217862b5646765eeb483d902bc7added49384e8439'
         'SKIP'
         'SKIP')
 b2sums_x86_64=('67f1a0d67fa79fb11b63a2a28c2693e5cbc07f9ca100e384beac203cbd97dc45313ff9dc5a83be07fa96a7f62198f5d7cb4aada1f8a9a8f298012af8253eb337')
 
-sha256sums=('92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec'
+sha256sums=('8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e'
             'SKIP'
-            'b0407184c0f287acaf80c0c9b3c48dda6a6fbc81aaeb149431983076617389bc'
+            '754c2111be901e1979c6807a18be5c0df7d0b33dd32ec1872c09c9c53b266b3d'
             'SKIP'
             'SKIP')
 
