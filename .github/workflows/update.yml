@@ -1,0 +1,53 @@
+name: Auto-update custom Zen kernel
+
+on:
+  schedule:
+    # Runs at 03:00 UTC every 3 days (standard cron resets at month start)
+    - cron: '0 3 */3 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: zen-custom-auto-update
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      updated: ${{ steps.check.outputs.updated }}
+      commit_sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check upstream sources
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check-updates.py
+
+      - name: Commit and push update
+        id: commit
+        if: steps.check.outputs.updated == 'true'
+        env:
+          SUMMARY: ${{ steps.check.outputs.summary }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PKGBUILD acer-wmi-battery/acer-wmi-battery.c acer-wmi-battery/Makefile
+          git commit -m "chore: update ${SUMMARY}"
+          git push origin HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: check
+    if: needs.check.outputs.updated == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build.yml
+    with:
+      ref: ${{ needs.check.outputs.commit_sha }}
